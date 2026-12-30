@@ -817,39 +817,6 @@ h1, h2, h3, h4 {
   transition: width 0.1s linear;
 }
 
-/* Custom cursor */
-.cursor-dot, .cursor-ring {
-  position: fixed;
-  top: 0; left: 0;
-  pointer-events: none;
-  z-index: 950;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.cursor-dot {
-  width: 7px; height: 7px;
-  background: var(--signal-orange);
-}
-.cursor-ring {
-  width: 38px; height: 38px;
-  border: 1.5px solid rgba(255,91,46,0.5);
-  transition: width 0.25s var(--ease), height 0.25s var(--ease), border-color 0.25s ease, opacity 0.3s ease;
-}
-html.has-cursor .cursor-dot,
-html.has-cursor .cursor-ring { opacity: 1; }
-html.has-cursor { cursor: none; }
-html.has-cursor a, html.has-cursor button { cursor: none; }
-html.has-cursor .cursor-ring.is-active {
-  width: 64px; height: 64px;
-  border-color: var(--signal-orange);
-  background: rgba(255,91,46,0.08);
-}
-@media (pointer: coarse) {
-  .cursor-dot, .cursor-ring { display: none; }
-}
-
 /* Section index badge */
 .section-index {
   position: fixed;

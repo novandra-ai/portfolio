@@ -137,45 +137,6 @@
   window.addEventListener('scroll', updateSectionIndex, { passive: true });
   window.addEventListener('resize', updateSectionIndex);
 
-  /* ---------- Custom cursor ---------- */
-  if (isFinePointer && !prefersReducedMotion) {
-    document.documentElement.classList.add('has-cursor');
-    const dot = document.getElementById('cursor-dot');
-    const ring = document.getElementById('cursor-ring');
-    let mx = 0, my = 0, rx = 0, ry = 0;
-
-    window.addEventListener('pointermove', (e) => {
-      mx = e.clientX; my = e.clientY;
-      dot.style.left = mx + 'px';
-      dot.style.top = my + 'px';
-    });
-
-    function ringTick() {
-      rx += (mx - rx) * 0.18;
-      ry += (my - ry) * 0.18;
-      ring.style.left = rx + 'px';
-      ring.style.top = ry + 'px';
-      requestAnimationFrame(ringTick);
-    }
-    ringTick();
-
-    const hoverTargets = 'a, button, input, textarea, [data-tilt], .value-toggle';
-    document.addEventListener('pointerover', (e) => {
-      if (e.target.closest(hoverTargets)) ring.classList.add('is-active');
-    });
-    document.addEventListener('pointerout', (e) => {
-      if (e.target.closest(hoverTargets)) ring.classList.remove('is-active');
-    });
-    document.addEventListener('pointerleave', () => {
-      dot.style.opacity = '0';
-      ring.style.opacity = '0';
-    });
-    document.addEventListener('pointerenter', () => {
-      dot.style.opacity = '';
-      ring.style.opacity = '';
-    });
-  }
-
   /* ---------- Ambient background canvas ---------- */
   const canvas = document.getElementById('bg-canvas');
   if (canvas && !prefersReducedMotion) {
