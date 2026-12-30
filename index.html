@@ -39,6 +39,20 @@
 <!-- Backdrop canvas for ambient motion -->
 <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
+<!-- Scroll progress -->
+<div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+
+<!-- Custom cursor -->
+<div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
+
+<!-- Section index -->
+<div class="section-index" id="section-index" aria-hidden="true">
+  <span class="section-index-current">01</span>
+  <span class="section-index-track"><span class="section-index-fill" id="section-index-fill"></span></span>
+  <span class="section-index-total"></span>
+</div>
+
 <header class="site-header" id="site-header">
   <div class="header-inner">
     <a href="/" class="brand-mark" aria-label="Novandra AI Labs home">
@@ -48,16 +62,16 @@
 
     <nav class="main-nav" aria-label="Primary">
       <ul>
-        <li><a href="#products">Products</a></li>
-        <li><a href="#story">Story</a></li>
-        <li><a href="#mission">Vision &amp; mission</a></li>
-        <li><a href="#trust">Trust</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a href="#products" data-nav-link data-target="products">Products</a></li>
+        <li><a href="#story" data-nav-link data-target="story">Story</a></li>
+        <li><a href="#mission" data-nav-link data-target="mission">Vision &amp; mission</a></li>
+        <li><a href="#trust" data-nav-link data-target="trust">Trust</a></li>
+        <li><a href="#contact" data-nav-link data-target="contact">Contact</a></li>
       </ul>
     </nav>
 
     <div class="header-cta">
-      <a href="#contact" class="btn btn--primary">Talk to us</a>
+      <a href="#contact" class="btn btn--primary" data-magnetic>Talk to us</a>
       <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -81,15 +95,20 @@
 
   <!-- ================= HERO ================= -->
   <section class="hero" id="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-symbol" aria-hidden="true">
+    <div class="hero-mesh" aria-hidden="true">
+      <span class="mesh-blob mesh-blob--1"></span>
+      <span class="mesh-blob mesh-blob--2"></span>
+      <span class="mesh-blob mesh-blob--3"></span>
+    </div>
+    <div class="hero-grid-overlay" aria-hidden="true"></div>
+    <div class="hero-symbol" id="hero-symbol" aria-hidden="true">
       <span class="n-shape n-shape--left"></span>
       <span class="n-shape n-shape--right"></span>
     </div>
 
     <div class="hero-content reveal-group">
       <p class="eyebrow reveal" data-reveal>New intelligence. Human at heart.</p>
-      <h1 class="hero-title reveal" data-reveal>
+      <h1 class="hero-title split-text" data-split data-reveal>
         AI that takes the <span class="text-accent">routine work</span> off your hands.
       </h1>
       <p class="hero-sub reveal" data-reveal>
@@ -98,8 +117,8 @@
         the decisions that matter to you.
       </p>
       <div class="hero-actions reveal" data-reveal>
-        <a href="#contact" class="btn btn--primary btn--lg">Talk to us</a>
-        <a href="#products" class="btn btn--ghost btn--lg">Explore products</a>
+        <a href="#contact" class="btn btn--primary btn--lg" data-magnetic>Talk to us</a>
+        <a href="#products" class="btn btn--ghost btn--lg" data-magnetic>Explore products</a>
       </div>
     </div>
 
@@ -141,22 +160,22 @@
       </div>
 
       <div class="about-pillars reveal" data-reveal>
-        <div class="pillar">
+        <div class="pillar" data-tilt>
           <span class="pillar-mark" aria-hidden="true"></span>
           <h3>Human-in-the-loop</h3>
           <p>Our AI prepares, checks and suggests. A person always makes the decision that matters.</p>
         </div>
-        <div class="pillar">
+        <div class="pillar" data-tilt>
           <span class="pillar-mark" aria-hidden="true"></span>
           <h3>Explainable by default</h3>
           <p>Every result comes with how it was reached — never a black box, never a guess.</p>
         </div>
-        <div class="pillar">
+        <div class="pillar" data-tilt>
           <span class="pillar-mark" aria-hidden="true"></span>
           <h3>Industry agnostic</h3>
           <p>Security, finance or operations — the same careful engineering, wherever it's needed.</p>
         </div>
-        <div class="pillar">
+        <div class="pillar" data-tilt>
           <span class="pillar-mark" aria-hidden="true"></span>
           <h3>Built in India</h3>
           <p>Engineered for global standards of trust, data protection and reliability.</p>
@@ -215,12 +234,12 @@
     <div class="container">
       <p class="section-label reveal" data-reveal>Where we're headed</p>
       <div class="mission-grid">
-        <div class="mission-card mission-card--vision reveal" data-reveal>
+        <div class="mission-card mission-card--vision reveal" data-reveal data-tilt>
           <span class="mission-kicker">Vision</span>
           <p class="mission-statement">A world where every organisation, large or small, can
             use AI it understands and trusts.</p>
         </div>
-        <div class="mission-card mission-card--mission reveal" data-reveal>
+        <div class="mission-card mission-card--mission reveal" data-reveal data-tilt>
           <span class="mission-kicker">Mission</span>
           <p class="mission-statement">We build AI products that solve real problems, explain
             what they do and keep people in charge.</p>
@@ -230,32 +249,67 @@
       <div class="values">
         <h3 class="values-title reveal" data-reveal>What we believe</h3>
         <div class="values-grid">
-          <article class="value-card reveal" data-reveal>
-            <span class="value-index">01</span>
-            <h4>People decide</h4>
-            <p>AI prepares, checks and suggests. A person makes the decisions that matter.</p>
+          <article class="value-card reveal" data-reveal data-tilt>
+            <button class="value-toggle" aria-expanded="false">
+              <span class="value-index">01</span>
+              <h4>People decide</h4>
+              <p>AI prepares, checks and suggests. A person makes the decisions that matter.</p>
+              <span class="value-more">
+                <span>Why it matters — our products never execute an irreversible action
+                  without a named person signing off first.</span>
+              </span>
+              <span class="value-plus" aria-hidden="true"></span>
+            </button>
           </article>
-          <article class="value-card reveal" data-reveal>
-            <span class="value-index">02</span>
-            <h4>Trust is earned</h4>
-            <p>We protect customer data, say what our products can't do, and never hide how
-              a result was reached.</p>
+          <article class="value-card reveal" data-reveal data-tilt>
+            <button class="value-toggle" aria-expanded="false">
+              <span class="value-index">02</span>
+              <h4>Trust is earned</h4>
+              <p>We protect customer data, say what our products can't do, and never hide how
+                a result was reached.</p>
+              <span class="value-more">
+                <span>Why it matters — every output ships with the reasoning behind it, not
+                  just the answer.</span>
+              </span>
+              <span class="value-plus" aria-hidden="true"></span>
+            </button>
           </article>
-          <article class="value-card reveal" data-reveal>
-            <span class="value-index">03</span>
-            <h4>Useful first</h4>
-            <p>We start with a problem someone really has. If simple software solves it
-              better than AI, we say so.</p>
+          <article class="value-card reveal" data-reveal data-tilt>
+            <button class="value-toggle" aria-expanded="false">
+              <span class="value-index">03</span>
+              <h4>Useful first</h4>
+              <p>We start with a problem someone really has. If simple software solves it
+                better than AI, we say so.</p>
+              <span class="value-more">
+                <span>Why it matters — we'd rather lose a sale than sell you AI for a problem
+                  a spreadsheet already solves.</span>
+              </span>
+              <span class="value-plus" aria-hidden="true"></span>
+            </button>
           </article>
-          <article class="value-card reveal" data-reveal>
-            <span class="value-index">04</span>
-            <h4>Simple wins</h4>
-            <p>If a customer needs a manual, we have more work to do.</p>
+          <article class="value-card reveal" data-reveal data-tilt>
+            <button class="value-toggle" aria-expanded="false">
+              <span class="value-index">04</span>
+              <h4>Simple wins</h4>
+              <p>If a customer needs a manual, we have more work to do.</p>
+              <span class="value-more">
+                <span>Why it matters — if it takes training to use safely, it isn't finished
+                  yet.</span>
+              </span>
+              <span class="value-plus" aria-hidden="true"></span>
+            </button>
           </article>
-          <article class="value-card reveal" data-reveal>
-            <span class="value-index">05</span>
-            <h4>Built to last</h4>
-            <p>We choose careful engineering over quick tricks, in every industry we enter.</p>
+          <article class="value-card reveal" data-reveal data-tilt>
+            <button class="value-toggle" aria-expanded="false">
+              <span class="value-index">05</span>
+              <h4>Built to last</h4>
+              <p>We choose careful engineering over quick tricks, in every industry we enter.</p>
+              <span class="value-more">
+                <span>Why it matters — demos are easy; holding up under real, messy,
+                  production data is the actual job.</span>
+              </span>
+              <span class="value-plus" aria-hidden="true"></span>
+            </button>
           </article>
         </div>
       </div>
@@ -274,13 +328,13 @@
 
       <div class="product-grid product-grid--single">
 
-        <article class="product-card product-card--flagship reveal" data-reveal>
+        <article class="product-card product-card--flagship reveal" data-reveal data-tilt>
           <div class="product-top">
             <span class="product-glyph" aria-hidden="true">
               <span class="n-shape n-shape--left"></span>
               <span class="n-shape n-shape--right"></span>
             </span>
-            <span class="product-status">Flagship · In development</span>
+            <span class="product-status"><span class="status-dot" aria-hidden="true"></span>Flagship · In development</span>
           </div>
           <h3 class="product-name">Aegis</h3>
           <p class="product-tagline">AI security operations, explained.</p>
@@ -295,13 +349,26 @@
             <li>Plain-language reasoning for every flag</li>
             <li>Human approval on every action</li>
           </ul>
+
+          <div class="aegis-demo" aria-hidden="true">
+            <div class="aegis-demo-head">
+              <span>Ask Aegis</span>
+              <span class="aegis-demo-live">Live preview</span>
+            </div>
+            <div class="aegis-demo-prompt">What needs my attention today?</div>
+            <ul class="aegis-demo-feed">
+              <li style="--d:0"><span class="dot dot--orange"></span>Two invoices are waiting for approval</li>
+              <li style="--d:1"><span class="dot dot--stone"></span>One login came from a new country</li>
+              <li style="--d:2"><span class="dot dot--stone"></span>A booking changed for Saturday</li>
+            </ul>
+          </div>
         </article>
 
       </div>
 
       <div class="product-cta reveal" data-reveal>
         <p>Want early access, or to build something with us?</p>
-        <a href="#contact" class="btn btn--primary">Request early access</a>
+        <a href="#contact" class="btn btn--primary" data-magnetic>Request early access</a>
       </div>
     </div>
   </section>
@@ -317,33 +384,33 @@
       </p>
 
       <div class="trust-grid">
-        <article class="trust-card reveal" data-reveal>
+        <article class="trust-card reveal" data-reveal data-tilt>
           <h3>Data protection</h3>
           <p>We design to the principles of India's Digital Personal Data Protection Act,
             2023, and to GDPR-aligned practice for international users — data minimisation,
             purpose limitation and clear consent.</p>
         </article>
-        <article class="trust-card reveal" data-reveal>
+        <article class="trust-card reveal" data-reveal data-tilt>
           <h3>Security by design</h3>
           <p>Encryption in transit and at rest, least-privilege access, and regular review
             of how our systems are built and operated.</p>
         </article>
-        <article class="trust-card reveal" data-reveal>
+        <article class="trust-card reveal" data-reveal data-tilt>
           <h3>Human oversight</h3>
           <p>Every product keeps a person in the approval loop for decisions that matter —
             AI prepares and suggests; it does not decide alone.</p>
         </article>
-        <article class="trust-card reveal" data-reveal>
+        <article class="trust-card reveal" data-reveal data-tilt>
           <h3>No silent model training</h3>
           <p>We do not use customer data to train shared models without explicit, informed
             consent.</p>
         </article>
-        <article class="trust-card reveal" data-reveal>
+        <article class="trust-card reveal" data-reveal data-tilt>
           <h3>Transparent limits</h3>
           <p>We document what each product can and cannot do, and we say so before you rely
             on it, not after.</p>
         </article>
-        <article class="trust-card reveal" data-reveal>
+        <article class="trust-card reveal" data-reveal data-tilt>
           <h3>Responsible disclosure</h3>
           <p>Found a security issue? Write to
             <a href="mailto:security@novandra.ai">security@novandra.ai</a> — we respond to
@@ -391,7 +458,7 @@
           <label for="message">What are you trying to solve?</label>
           <textarea id="message" name="message" rows="4" required></textarea>
         </div>
-        <button type="submit" class="btn btn--primary btn--lg">Send message</button>
+        <button type="submit" class="btn btn--primary btn--lg" data-magnetic>Send message</button>
         <p class="form-note">Prefer email? Write to <a href="mailto:hello@novandra.ai">hello@novandra.ai</a></p>
       </form>
     </div>
