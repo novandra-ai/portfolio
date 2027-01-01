@@ -1,7 +1,7 @@
 # Novandra AI Labs
 
 Official website for **Novandra AI Labs** — an Indian AI company building products for
-security, finance and everyday operations. The intelligence behind what's next.
+security, finance and everyday operations. Advancing trusted intelligence.
 
 ## Structure
 
